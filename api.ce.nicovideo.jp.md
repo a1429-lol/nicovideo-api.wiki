@@ -3,7 +3,7 @@ For Wii U, all responses must be returned in an XML format.
 For 3DS, most responses must be returned in a JSON format, although there are times when the application requires an XML format response instead.  
 The requested format is sent in the `__format` query parameter.
 ## Random notes
-1. It seems most of the APIs here were originally used in the PlayStation Vita application, and there are remnants of that, such as the session key header (for auth required endpoints) being `X-NICOVITA-SESSION`.
+1. It seems most of the APIs here were originally used in the PlayStation Vita application, and there are remnants of that, such as the session key header (for auth required endpoints) being `X-NICOVITA-SESSION`, as well as there being random mentions of `vita` in some responses.
 2. Thumbnails **must** be in JPEG format (for some reason). If it is a different format, the application will fail to load the image.
 3. In XML responses, the root element's name seemed to differ, depending on what endpoint the application was accessing. However, after some testing, it seems it actually doesn't matter... (except for one)  
 Still, the names seen were:  
