@@ -215,7 +215,7 @@ This is the endpoint used for the "Popular videos on Nintendo 3DS right now!" pa
 	}
 }
 ```
-# GET /nicoapi/v1/video.ceranking
+## GET /nicoapi/v1/video.ceranking
 This is the endpoint the Wii U application uses to get popular videos.  
 
 **XML:**
