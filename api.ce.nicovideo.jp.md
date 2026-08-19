@@ -2,6 +2,8 @@ This is one of the primary APIs that the applications contact. Many, many things
 For Wii U, all responses must be returned in an XML format.  
 For 3DS, most responses must be returned in a JSON format, although there are times when the application requires an XML format response instead.  
 The requested format is sent in the `__format` query parameter.
+For endpoints that require authentication, the `X-NICOVITA-SESSION` header must be set to a valid session key.
+**If an endpoint doesn't have "Authentication Required", then just use authentication for it anyway to be safe.** There isn't much info about these APIs anywhere, so...
 ## Random notes
 1. It seems most of the APIs here were originally used in the PlayStation Vita application, and there are remnants of that, such as the session key header (for auth required endpoints) being `X-NICOVITA-SESSION`, as well as there being random mentions of `vita` in some responses.
 2. Thumbnails **must** be in JPEG format (for some reason). If it is a different format, the application will fail to load the image.
@@ -51,6 +53,7 @@ After getting an authentication code, the application will go here to log into t
 ## POST /api/v1/session.create
 I do not have much information on this endpoint, unfortunately. However, it _may_ set the cookie `nicosid`.
 ## GET /api/v1/session.alive
+**Authentication Required**
 Just seems to check whether or not a session is still valid.  
 
 **JSON:**
@@ -85,6 +88,7 @@ Seems to just be for analytics. It returns nothing, and is requested if an error
 
 # Users
 ## GET /api/v1/user.info
+**Authentication Required**
 This provides information about a user, and sends less information if the user requested is not the user logged in.  
 If the user requested is not the user logged in, `prefecture`, `birthday`, `sex`, `country`, `description`, `additionals`, and `options` are omitted. Or, for `prefecture`, `birthday`, `sex`, and `country`, they may just be set to "非公開" (Private).  
 To get info on another user, the `user_id` query parameter must be set.  
@@ -151,6 +155,8 @@ To get info on another user, the `user_id` query parameter must be set.
 </niconico_response>
 ```
 ## GET /api/v1/user.premium
+**Authentication Required**
+
 This provides information on whether or not the user has a Premium membership, and when it will expire (if they do have one).  
 `expire_time` is a Unix timestamp of the expiry date, and is omitted if the user does not have a Premium membership.  
 
@@ -254,4 +260,23 @@ This is the endpoint the Wii U application uses to get popular videos.
         </thread>
     </video_info>
 </niconico_response>
+```
+# StreetPass Marketing (すれちがいマーケテイング)
+## GET /api/v1/step.reportable
+This is the endpoint used to check whether or not the user can submit an "Effort Report" for today. `status` can be either `NOT_REPORTED` or `ALREADY_REPORTED`.  
+
+**JSON:**
+```
+{
+	"niconico_response": {
+		"@status": "ok",
+		"count": 1,
+		"report": {
+			"status": "NOT_REPORTED",
+			"step": "18000",
+			"limit": "99999",
+			"timestamp": "1787156515"
+		}
+	}
+}
 ```
